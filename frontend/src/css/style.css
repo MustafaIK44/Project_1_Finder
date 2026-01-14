@@ -1,0 +1,68 @@
+#map-container{
+    position: relative;
+    height: 50vw;
+    width: 100%;
+}
+
+#map { 
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 50vw;
+    width: 100%;
+    z-index: 1;
+}
+
+#options{
+    position: absolute;
+    top: 30px;
+    left: 50px;
+    bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px;
+    background-color: aliceblue;
+    z-index: 100;
+    
+}
+
+#selection-option-btn{
+    display: flex;
+    justify-content: space-between;
+}
+
+#isochrone-option, #distance-option, #radius-option, #route-option{
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.option-section.active {
+    display: flex !important;
+}
+
+#selection-option-btn button {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    cursor: pointer;
+}
+
+#selection-option-btn button.active {
+    background-color: #007bff;
+    color: white;
+}
+
+#profile{
+    width: 150px;
+}
+
+#layer-input-container{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 180px;
+}
