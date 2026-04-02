@@ -9,7 +9,8 @@ def distance():
     data = request.json
 
     start = data.get("start")
-    max_distance = int(data["distance"])
+    max_distance = data.get("distance")
+    unit = data.get("unit", "m")
     profile = data.get("profile", "car")
 
     if not start or max_distance is None:
@@ -21,5 +22,5 @@ def distance():
     else:
         return jsonify({"error": "Invalid start format"}), 400
 
-    geojson = reachable_area(lat, lon, max_distance, profile)
+    geojson = reachable_area(lat, lon, max_distance, unit, profile)
     return jsonify(geojson)

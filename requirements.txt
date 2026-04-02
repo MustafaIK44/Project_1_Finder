@@ -1,0 +1,7 @@
+# Root-level requirements for the full project
+# Backend dependencies
+Flask==3.0.0
+flask-cors==4.0.2
+requests==2.31.0
+python-dotenv==1.0.0
+polyline==2.0.2

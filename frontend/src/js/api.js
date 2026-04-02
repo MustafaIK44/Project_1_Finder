@@ -20,11 +20,20 @@ export async function requestRoute({ start, end, profile }){
     return res.json();
 }
 
-export async function requestDistance({start, distance, profile}){
+export async function requestDistance({start, distance, unit, profile}){
     const res = await fetch(`${API_BASE}/distance`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ start, distance, profile })
+        body: JSON.stringify({ start, distance, unit, profile })
+    })
+    return res.json();
+}
+
+export async function requestPOI({start, radius, amenity}){
+    const res = await fetch(`${API_BASE}/poi`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({start, radius, amenity})
     })
     return res.json();
 }

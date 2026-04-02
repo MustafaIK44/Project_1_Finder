@@ -1,7 +1,15 @@
 // Create a radius circle GeoJSON
-export function radiusGeoJSON(start, radiusM) {
-  const radius = parseFloat(radiusM);
-  if (isNaN(radius) || radius <= 0) {
+export function radiusGeoJSON(start, radiusValue, unit = 'm') {
+  // Convert to meters
+  const unitConversions = {
+    'm': 1,
+    'km': 1000,
+    'mi': 1609.34
+  };
+  
+  const radiusMeters = parseFloat(radiusValue) * unitConversions[unit];
+  
+  if (isNaN(radiusMeters) || radiusMeters <= 0) {
     throw new Error('Invalid radius value');
   }
   
@@ -15,7 +23,7 @@ export function radiusGeoJSON(start, radiusM) {
   }
   
   const center = [lon, lat]; // GeoJSON uses [lon, lat]
-  return window.turf.circle(center, radius, { steps: 128, units: "meters" });
+  return window.turf.circle(center, radiusMeters / 1000, { steps: 128, units: "kilometers" });
 }
 
 export function intersectFeatures(features) {

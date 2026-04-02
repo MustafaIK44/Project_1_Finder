@@ -32,7 +32,7 @@
     justify-content: space-between;
 }
 
-#isochrone-option, #distance-option, #radius-option, #route-option{
+#isochrone-option, #distance-option, #radius-option, #route-option, #poi-option{
     display: none;
     flex-direction: column;
     justify-content: center;
@@ -64,5 +64,7 @@
     display: flex;
     flex-direction: column;
     gap: 20px;
-    height: 180px;
+    min-height: 180px;
+    max-height: 400px;
+    overflow-y: auto;
 }

@@ -8,7 +8,10 @@ PROFILE_MAP = {
 }
 
 
-def reachable_area(start_lat, start_lon, max_distance_m, profile="car"):
+def reachable_area(start_lat, start_lon, max_distance, unit="m", profile="car"):
     ors_profile = PROFILE_MAP.get(profile, Config.TYPE_CAR)
+    
+    # Convert to meters and ensure integer
+    max_distance_m = int(float(max_distance) * Config.DISTANCE_UNITS.get(unit, 1))
 
     return get_isochrone_distance(start_lat, start_lon, max_distance_m, ors_profile)

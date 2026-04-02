@@ -5,15 +5,15 @@
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
                 integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" 
                 crossorigin=""/>
-        <link rel="stylesheet" href="../src/css/style.css">
+        <link rel="stylesheet" href="./src/css/style.css">
 
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
                 integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
                 crossorigin=""></script>
         <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
-        <script src="../src/js/config.js"></script>
-        <script type="module" src="../src/js/map.js"></script>
-        <script type="module" src="../src/js/UI.js"></script>
+        <script src="./src/js/config.js"></script>
+        <script type="module" src="./src/js/map.js"></script>
+        <script type="module" src="./src/js/UI.js"></script>
     </head>
 
     <body>
@@ -26,6 +26,7 @@
                         <button value="distance">Distance</button>
                         <button value="radius">Radius</button>
                         <button value="route">Route</button>
+                        <button value="poi">POI</button>
                     </div>
                     <div id="isochrone-option" class="option-section">
                         <div id="search-bar">
@@ -73,6 +74,14 @@
                             <input type="number" id="val">
                         </div>
                         <div>
+                            <label for="unit">Unit:</label>
+                            <select name="unit" id="unit">
+                                <option value="mi">Miles</option>
+                                <option value="km">Kilometers</option>
+                                <option value="m">Meters</option>
+                            </select>
+                        </div>
+                        <div>
                             <label>
                                 <input type="checkbox" id="raw-mode">
                                 Show raw layers (no ring)
@@ -90,7 +99,30 @@
                             <label for="val">Radius:</label>
                             <input type="number" id="val">
                         </div>
+                        <div>
+                            <label for="unit">Unit:</label>
+                            <select name="unit" id="unit">
+                                <option value="mi">Miles</option>
+                                <option value="km">Kilometers</option>
+                                <option value="m">Meters</option>
+                            </select>
+                        </div>
                         <button class="run-btn" data-mode="radius">Run</button>
+                    </div>
+                    <div id="poi-option" class="option-section">
+                        <div id="search-bar">
+                            <label for="start">Starting Location:</label>
+                            <input type="text" id="start" placeholder="Enter address...">
+                        </div>
+                        <div>
+                            <label for="val">Radius (m):</label>
+                            <input type="number" id="val" placeholder="e.g. 1000">
+                        </div>
+                        <div>
+                            <label for="amenity">Amenity:</label>
+                            <input type="text" id="amenity" placeholder="e.g. restaurant">
+                        </div>
+                        <button class="run-btn" data-mode="poi">Run</button>
                     </div>
                     <div id="route-option" class="option-section">
                         <div id="search-bar">

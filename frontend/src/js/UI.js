@@ -6,6 +6,7 @@ import { createDistanceAnalysis } from "./controllers/distanceController.js";
 import { createRouteAnalysis } from "./controllers/routeController.js";
 import { removeAnalysis, toggleAnalysis, clearAllAnalysis} from "./controllers/analysisController.js";
 import { createFilter } from "./controllers/filterController.js";
+import { createPOIAnalysis } from "./controllers/poiController.js";
 
 document.addEventListener('DOMContentLoaded', (event) =>{
     
@@ -14,7 +15,8 @@ document.addEventListener('DOMContentLoaded', (event) =>{
         'Isochrone': document.getElementById('isochrone-option'),
         'Distance': document.getElementById('distance-option'),
         'Radius': document.getElementById('radius-option'),
-        'Route': document.getElementById('route-option')
+        'Route': document.getElementById('route-option'),
+        'POI': document.getElementById('poi-option')
     };
 
     buttons[0].classList.add('active');
@@ -69,6 +71,7 @@ document.addEventListener('DOMContentLoaded', (event) =>{
                 const startInput = section.querySelector('#start');
                 if (startInput && startInput.value) {
                     params.start = await mapFunctions.geocodeAddress(startInput.value);
+                    if (!params.start) return;
                 } else if (startPoint) {
                     params.start = startPoint;
                 }
@@ -99,6 +102,7 @@ document.addEventListener('DOMContentLoaded', (event) =>{
                 const startInput = section.querySelector('#start');
                 if (startInput && startInput.value) {
                     params.start = await mapFunctions.geocodeAddress(startInput.value);
+                    if (!params.start) return;
                 } else if (startPoint) {
                     params.start = startPoint;
                 }
@@ -111,6 +115,11 @@ document.addEventListener('DOMContentLoaded', (event) =>{
                 const valInput = section.querySelector('#val');
                 if (valInput) {
                     params.distance = valInput.value;
+                }
+                
+                const unitSelect = section.querySelector('#unit');
+                if (unitSelect) {
+                    params.unit = unitSelect.value;
                 }
                 
                 const rawModeCheckbox = section.querySelector('#raw-mode');
@@ -126,6 +135,7 @@ document.addEventListener('DOMContentLoaded', (event) =>{
                 const startInput = section.querySelector('#start');
                 if (startInput && startInput.value) {
                     params.start = await mapFunctions.geocodeAddress(startInput.value);
+                    if (!params.start) return;
                 } else if (startPoint) {
                     params.start = startPoint;
                 }
@@ -133,6 +143,7 @@ document.addEventListener('DOMContentLoaded', (event) =>{
                 const endInput = section.querySelector('#end');
                 if (endInput && endInput.value) {
                     params.end = await mapFunctions.geocodeAddress(endInput.value);
+                    if (!params.end) return;
                 }
                 
                 const profileSelect = section.querySelector('#profile');
@@ -142,6 +153,26 @@ document.addEventListener('DOMContentLoaded', (event) =>{
                 
                 createRouteAnalysis(params);
             }
+            else if(mode === "poi"){
+                const section = e.target.closest('.option-section');
+                const params = {};
+
+                const startInput = section.querySelector('#start');
+                if (startInput && startInput.value) {
+                    params.start = await mapFunctions.geocodeAddress(startInput.value);
+                    if (!params.start) return;
+                } else if (startPoint) {
+                    params.start = startPoint;
+                }
+
+                const valInput = section.querySelector('#val');
+                if (valInput) params.radius = valInput.value;
+
+                const amenityInput = section.querySelector('#amenity');
+                if (amenityInput) params.amenity = amenityInput.value;
+
+                createPOIAnalysis(params);
+            }
             else if(mode === "radius"){
                 const section = e.target.closest('.option-section');
                 
@@ -150,6 +181,7 @@ document.addEventListener('DOMContentLoaded', (event) =>{
                 const startInput = section.querySelector('#start');
                 if (startInput && startInput.value) {
                     params.start = await mapFunctions.geocodeAddress(startInput.value);
+                    if (!params.start) return;
                 } else if (startPoint) {
                     params.start = startPoint;
                 }
@@ -157,6 +189,11 @@ document.addEventListener('DOMContentLoaded', (event) =>{
                 const valInput = section.querySelector('#val');
                 if (valInput) {
                     params.value = valInput.value;
+                }
+                
+                const unitSelect = section.querySelector('#unit');
+                if (unitSelect) {
+                    params.unit = unitSelect.value;
                 }
                 
                 createRadiusAnalysis(params);
@@ -190,9 +227,11 @@ document.addEventListener('DOMContentLoaded', (event) =>{
             if (a.type === 'isochrone' && a.params.time) {
                 details += ` (${a.params.time}min, ${a.params.profile})`;
             } else if (a.type === 'distance' && a.params.distance) {
-                details += ` (${a.params.distance}m, ${a.params.profile})`;
+                details += ` (${a.params.distance}${a.params.unit || 'm'}, ${a.params.profile})`;
             } else if (a.type === 'radius' && a.params.value) {
-                details += ` (${a.params.value}m)`;
+                details += ` (${a.params.value}${a.params.unit || 'm'})`;
+            } else if (a.type === 'poi') {
+                details += ` (${a.params.amenity}, ${a.params.radius}m)`;
             } else if (a.type === 'route') {
                 details += ` (${a.params.profile || 'car'})`;
             }

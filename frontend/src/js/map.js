@@ -42,13 +42,13 @@ function drawIsochrone(geojson, start){
         console.error('Invalid GeoJSON data:', geojson);
         return null;
     }
-    const marker = L.marker([start.lat, (start.lng || start.lon)]).addTo(map);
+    const marker = L.marker([start.lat, (start.lng || start.lon)]).addTo(getMap());
     const layer = L.geoJSON(geojson, {
         style: {
             color: "blue",
             fillOpacity: 0.4
         }
-    }).addTo(map);
+    }).addTo(getMap());
     
     return [layer, marker];
 }
@@ -63,7 +63,7 @@ function drawRoute(routeData){
 
     const layer = L.geoJSON(routeData, {
         style: { color: "red", weight: 5 }
-    }).addTo(map);
+    }).addTo(getMap());
     
     return layer;
 }
@@ -72,30 +72,36 @@ function drawRadius(geoJson, start) {
     const lon = start.lon || start.lng;
     const lat = start.lat;
     
-    const marker = L.marker([lat, lon]).addTo(map);
+    const marker = L.marker([lat, lon]).addTo(getMap());
 
     const radiusLayer = L.geoJSON(geoJson, { 
         color: "green",
         fillOpacity: 0.2,
         weight: 2
-    }).addTo(map);
+    }).addTo(getMap());
 
     return [radiusLayer, marker];
 }
 
 
-async function geocodeAddress(address){
-    const url = `${config.SEARCH_BASE_URL}/search?format=json&q=${encodeURIComponent(address)}`
+const ALLOWED_SEARCH_HOST = new URL(config.SEARCH_BASE_URL).host;
 
-    const res = await fetch(url);
+async function geocodeAddress(address){
+    const url = new URL(`${config.SEARCH_BASE_URL}/search`);
+    url.searchParams.set("format", "json");
+    url.searchParams.set("q", address);
+
+    if (url.host !== ALLOWED_SEARCH_HOST) throw new Error("Blocked request to untrusted host");
+
+    const res = await fetch(url.toString());
     const data = await res.json();
 
-    if (!data.length) alert("Address not found");
+    if (!data.length) { console.error("Address not found"); return null; }
 
     const lat = parseFloat(data[0].lat);
     const lon = parseFloat(data[0].lon);
 
-    if (marker) map.removeLayer(marker);
+    if (marker) getMap().removeLayer(marker);
 
     marker = L.marker([lat, lon], {
         icon: L.icon({
@@ -106,8 +112,8 @@ async function geocodeAddress(address){
             popupAnchor: [1, -34],
             shadowSize: [41, 41]
         })
-    }).addTo(map);
-    map.setView([lat, lon], 16);
+    }).addTo(getMap());
+    getMap().setView([lat, lon], 16);
 
     return { lat, lon };
 }
@@ -131,7 +137,7 @@ function mapRenderDerived(geojson){
             color: "red",
             fillOpacity: 0.4
         }
-    }).addTo(map);
+    }).addTo(getMap());
 
     return layer;
 }
@@ -142,4 +148,17 @@ function getMap() {
     return map;
 }
 
-export {drawIsochrone, drawRoute, geocodeAddress, getCurrentStart, setMapClickHandler, drawRadius, getMap, mapRenderDerived};
+function drawPOI(elements, start) {
+    const group = L.layerGroup();
+    elements.forEach(el => {
+        if (el.lat && el.lon) {
+            const m = L.circleMarker([el.lat, el.lon], { radius: 10, color: 'purple', fillOpacity: 0.8 });
+            if (el.tags && el.tags.name) m.bindPopup(el.tags.name);
+            m.addTo(group);
+        }
+    });
+    group.addTo(getMap());
+    return group;
+}
+
+export {drawIsochrone, drawRoute, geocodeAddress, getCurrentStart, setMapClickHandler, drawRadius, getMap, mapRenderDerived, drawPOI};

@@ -11,6 +11,6 @@ def isochrone():
 
     profile = data.get("profile", "car")
 
-    geojson = build_isochrone(data["lat"], data["lon"], int(data["time"]), profile)
+    geojson = build_isochrone(data["lat"], data["lon"], int(float(data["time"])), profile)
 
     return jsonify(geojson)

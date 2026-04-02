@@ -45,6 +45,7 @@ def get_isochrone_distance(lat, lon, max_distance_m, profile="driving-car"):
         "locations": [[lon, lat]],
         "range": [int(max_d), int(min_d)],
         "range_type": "distance",
+        "smoothing": 0,
     }
 
     response = requests.post(url, json=body, headers=headers)

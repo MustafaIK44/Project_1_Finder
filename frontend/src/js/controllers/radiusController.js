@@ -3,7 +3,7 @@ import { drawRadius }  from "../map.js";
 import * as turf from "../turf.js";
 
 export function createRadiusAnalysis(param){
-    const geoJson = turf.radiusGeoJSON(param.start, param.value);
+    const geoJson = turf.radiusGeoJSON(param.start, param.value, param.unit || 'm');
     const [layer, marker] = drawRadius(geoJson, param.start);
 
     state.addAnalysis({
